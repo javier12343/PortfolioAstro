@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<head>
+    <meta charset="UTF-8" /> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+</head>
+<Layout title="Contacto - Javier Vicente Andrés">
+  <Header />
+
+  <main class="container mx-auto px-4 py-8 min-h-screen">
+    <h1 class="text-4xl font-bold mb-8 text-center">Contacto</h1>
+    
+    <div class="max-w-2xl mx-auto">
+      <p class="text-center text-lg mb-10 text-gray-600 dark:text-gray-300">
+       
+        Puedes encontrarme en estas plataformas:
+      </p>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+     
+        <a href="https://github.com/javiivaa" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-200 dark:border-gray-700 group">
+          <i class="devicon-github-plain text-6xl mb-4 text-gray-800 dark:text-gray-200 group-hover:scale-110 transition-transform"></i>
+          <span class="text-xl font-semibold">GitHub</span>
+          <span class="text-sm text-gray-500 dark:text-gray-400">@javiivaa</span>
+        </a>
+
+       
+        <a href="mailto:javierxx49@gmail.com" 
+           class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-200 dark:border-gray-700 group">
+          <i class="devicon-google-plain text-6xl mb-4 text-blue-500 group-hover:scale-110 transition-transform"></i>
+          <span class="text-xl font-semibold">Email</span>
+          <span class="text-sm text-gray-500 dark:text-gray-400">javierxx49@gmail.com</span>
+        </a>
+
+       
+        <a href="#" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-200 dark:border-gray-700 group">
+          <i class="devicon-linkedin-plain text-6xl mb-4 text-blue-700 group-hover:scale-110 transition-transform"></i>
+          <span class="text-xl font-semibold">LinkedIn</span>
+          <span class="text-sm text-gray-500 dark:text-gray-400">linkedin.com/in/javiivaa</span>
+        </a>
+      </div>
+
+    
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

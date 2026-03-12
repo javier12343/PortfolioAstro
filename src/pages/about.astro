@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+
+---
+<head>
+   <meta charset="UTF-8" /> 
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+</head>
+<Layout title="Sobre mí - Javier Vicente Andrés">
+  <Header />
+
+  <main class="container mx-auto px-4 py-8 min-h-screen">
+    <h1 class="text-3xl font-bold mb-6">Sobre mí</h1>
+    <div class="prose dark:prose-invert max-w-3xl">
+      <p>
+        Me llamo Javier Vicente Andrés, soy estudiante de segundo año del Grado Superior en Desarrollo de Aplicaciones Web (DAW). Me encanta crear aplicaciones web funcionales y con buen diseño.
+      </p>
+      <p>
+        Actualmente estoy ampliando mis conocimientos en Astro, Tailwind CSS y otras tecnologías modernas. Puedes encontrar mis proyectos en <a href="https://github.com/javiivaa" class="text-blue-600 dark:text-blue-400 hover:underline">GitHub</a>.
+      </p>
+      <h2 class="text-2xl font-semibold mt-8 mb-4">Habilidades</h2>
+<ul class="list-none space-y-3">
+  <li class="flex items-center">
+    <i class="devicon-html5-plain colored text-2xl mr-3"></i> HTML
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-css3-plain colored text-2xl mr-3"></i> CSS
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-javascript-plain colored text-2xl mr-3"></i> JavaScript / TypeScript
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-react-plain colored text-2xl mr-3"></i> React
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-astro-plain colored text-2xl mr-3"></i> Astro
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-tailwindcss-plain colored text-2xl mr-3"></i> Tailwind CSS
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-wordpress-plain colored text-2xl mr-3"></i> WordPress
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-mysql-plain colored text-2xl mr-3"></i> MySQL
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-docker-plain colored text-2xl mr-3"></i> Docker
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-git-plain colored text-2xl mr-3"></i> Git
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-github-plain colored text-2xl mr-3"></i> GitHub
+  </li>
+  <li class="flex items-center">
+    <i class="devicon-vscode-plain colored text-2xl mr-3"></i> VS Code
+  </li>
+</ul>
+  </main>
+
+  <Footer />
+</Layout>

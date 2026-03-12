@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const proyectos = [
+  {
+    title: "Valorant Tailwind",
+    description: "Proyecto web inspirado en el juego Valorant, desarrollado con HTML, JavaScript y Tailwind CSS. Incluye diseño responsive y componentes interactivos.",
+    tags: ["JavaScript", "HTML", "Tailwind CSS"],
+    url: "https://javiivaa.github.io/Valorant_Tailwind/",
+    github: "https://github.com/javiivaa/Valorant_Tailwind"
+  }
+];
+---
+
+<Layout title="Proyectos - Javier Vicente Andrés">
+  <Header />
+
+  <main class="container mx-auto px-4 py-8 min-h-screen">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+        Mis Proyectos
+      </h1>
+      <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        Explora mis trabajos más recientes
+      </p>
+    </div>
+
+ 
+    <div class="flex justify-center gap-3 mb-8">
+      <button class="px-4 py-2 bg-purple-600 text-white rounded-full">Todos</button>
+      <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-full">HTML</button>
+      <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-full">JavaScript</button>
+      <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-full">Tailwind</button>
+    </div>
+
+ 
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {proyectos.map((proyecto) => (
+        <ProjectCard {...proyecto} />
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

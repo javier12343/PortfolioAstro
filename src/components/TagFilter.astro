@@ -1,0 +1,67 @@
+---
+const { tags, selected } = Astro.props;
+---
+
+<div class="mb-8 flex flex-wrap gap-3" id="tag-filter">
+  <button
+    data-tag="all"
+    class={`px-6 py-2.5 rounded-full border-2 font-medium transition-all duration-300 transform hover:scale-105 ${
+      selected === 'all'
+        ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white border-transparent shadow-lg shadow-purple-500/50'
+        : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-purple-400 dark:hover:border-purple-500 text-gray-700 dark:text-gray-300'
+    }`}
+  >
+     Todos
+  </button>
+  {tags.map(tag => (
+    <button
+      data-tag={tag}
+      class={`px-6 py-2.5 rounded-full border-2 font-medium transition-all duration-300 transform hover:scale-105 ${
+        selected === tag
+          ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white border-transparent shadow-lg shadow-purple-500/50'
+          : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-purple-400 dark:hover:border-purple-500 text-gray-700 dark:text-gray-300'
+      }`}
+    >
+      {tag}
+    </button>
+  ))}
+</div>
+
+<script>
+  const filterButtons = document.querySelectorAll('#tag-filter button');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  function filterProjects(selectedTag: string) {
+    projectCards.forEach(card => {
+      const cardTags = (card.getAttribute('data-tags') || '').split(',').filter(t => t);
+      if (selectedTag === 'all' || cardTags.includes(selectedTag)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    filterButtons.forEach(btn => {
+      const tag = btn.getAttribute('data-tag');
+      if (tag === selectedTag) {
+        btn.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-blue-600', 'text-white', 'border-transparent', 'shadow-lg', 'shadow-purple-500/50');
+        btn.classList.remove('bg-white', 'dark:bg-gray-800', 'border-gray-300', 'dark:border-gray-600', 'text-gray-700', 'dark:text-gray-300');
+      } else {
+        btn.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-blue-600', 'text-white', 'border-transparent', 'shadow-lg', 'shadow-purple-500/50');
+        btn.classList.add('bg-white', 'border-gray-300', 'text-gray-700');
+      }
+    });
+  }
+
+
+  filterProjects('all');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tag = btn.getAttribute('data-tag');
+      if (tag) {
+        filterProjects(tag);
+      }
+    });
+  });
+</script>

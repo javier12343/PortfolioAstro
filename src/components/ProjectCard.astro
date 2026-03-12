@@ -1,0 +1,69 @@
+---
+const { title, description, tags, url, github } = Astro.props;
+---
+
+<div class="group relative bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 card-hover shadow-lg hover:shadow-2xl hover:shadow-purple-500/20 dark:hover:shadow-purple-500/30 overflow-hidden">
+
+  <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
+  
+  <div class="relative z-10">
+   
+    <a href={url} target="_blank" rel="noopener" class="block mb-5 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-900">
+      <img 
+        src="/images/proyectos/valorant-tailwind.png"
+        alt={`Vista previa de ${title}`}
+        class="w-full h-52 object-cover object-top group-hover:scale-105 transition-transform duration-500"
+        loading="lazy"
+      />
+    </a>
+
+    <h3 class="text-2xl font-bold mb-3">
+      <a href={url} target="_blank" rel="noopener" class="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-600 transition-all duration-300">
+        {title}
+      </a>
+    </h3>
+    
+    <p class="text-gray-600 dark:text-gray-300 mb-5 leading-relaxed line-clamp-3">{description}</p>
+    
+    <div class="flex flex-wrap gap-2 mb-5">
+      {tags.map(tag => (
+        <span class="px-4 py-1.5 text-sm font-medium bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 text-purple-700 dark:text-purple-300 rounded-full border border-purple-200 dark:border-purple-700/50">
+          {tag}
+        </span>
+      ))}
+    </div>
+
+   
+    <div class="flex gap-3">
+      <a 
+        href={url} 
+        target="_blank" 
+        rel="noopener" 
+        class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-200 shadow-md hover:shadow-lg"
+      >
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+        </svg>
+        Ver demo
+      </a>
+      {github && github !== "#" && (
+        <a 
+          href={github} 
+          target="_blank" 
+          rel="noopener" 
+          class="inline-flex items-center px-5 py-2.5 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-medium rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-all duration-200 border border-gray-300 dark:border-gray-600"
+        >
+          <i class="devicon-github-plain text-xl mr-2"></i>
+          Código
+        </a>
+      )}
+    </div>
+  </div>
+
+  
+  <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-300">
+    <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+    </svg>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TagFilter from '../components/TagFilter.astro';
+import projects from '../data/projects.json';
+
+
+const allTags = [...new Set(projects.flatMap(p => p.tags))].sort();
+---
+
+<Layout title="Portfolio - Javier Vicente Andrés">
+  <Header />
+
+  <main class="container mx-auto px-6 py-12 min-h-screen">
+
+    <section class="mb-20 animate-fadeInUp">
+      <div class="relative">
+     
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-purple-300 dark:bg-purple-900 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-xl opacity-30 animate-pulse"></div>
+        <div class="absolute -top-20 -right-20 w-72 h-72 bg-blue-300 dark:bg-blue-900 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-xl opacity-30 animate-pulse" style="animation-delay: 2s;"></div>
+        
+        <div class="relative">
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
+            Hola, soy <span class="gradient-text">Javier Vicente Andrés</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl leading-relaxed">
+            Estudiante de segundo año de <span class="font-semibold text-purple-600 dark:text-purple-400">DAW</span>
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/contact" class="px-8 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+              Contáctame
+            </a>
+            <a href="/about" class="px-8 py-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 font-semibold rounded-full border-2 border-gray-300 dark:border-gray-600 hover:border-purple-500 dark:hover:border-purple-500 hover:scale-105 transition-all duration-300">
+              Sobre mí
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section>
+      <div class="mb-8">
+        <h2 class="text-4xl md:text-5xl font-bold mb-3 gradient-text">Proyectos</h2>
+        <p class="text-lg text-gray-600 dark:text-gray-400">Explora mis trabajos más recientes</p>
+      </div>
+
+      <TagFilter tags={allTags} selected="all" />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.map((project, index) => (
+          <div
+            class="project-card animate-fadeInUp"
+            data-tags={project.tags.join(',')}
+            style={`animation-delay: ${index * 0.1}s;`}
+          >
+            <ProjectCard {...project} />
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

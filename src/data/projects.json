@@ -1,0 +1,9 @@
+[
+  {
+    "title": "Valorant Tailwind",
+    "description": "Proyecto web inspirado en el juego Valorant, desarrollado con HTML, JavaScript y Tailwind CSS. Incluye diseño responsive y componentes interactivos.",
+    "tags": ["JavaScript", "HTML", "Tailwind"],
+    "url": "https://github.com/javiivaa/Valorant_Tailwind",
+    "demo": "https://javiivaa.github.io/Valorant_Tailwind/"
+  }
+]
